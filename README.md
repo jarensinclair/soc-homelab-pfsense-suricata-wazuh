@@ -1,0 +1,1 @@
+# soc-homelab-pfsense-suricata-wazuh
