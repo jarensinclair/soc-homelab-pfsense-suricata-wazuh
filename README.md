@@ -1,7 +1,7 @@
 # Virtualized SOC & Network Security Home Lab
 
 ## Overview
-Engineered an isolated, multi-VM Security Operations Center (SOC) lab in Oracle VirtualBox (`192.168.1.0/24`) to simulate a realistic two-stage attack chain—network reconnaissance followed by an SSH brute-force intrusion attempt—and perform end-to-end packet analysis, network intrusion detection, and SIEM triage.
+Engineered an isolated, multi-VM Security Operations Center (SOC) lab in Oracle VirtualBox (`192.168.1.0/24`) to simulate a realistic two-stage attack chain network reconnaissance followed by an SSH brute-force intrusion attempt and perform end-to-end packet analysis, network intrusion detection, and SIEM triage.
 
 ## Lab Architecture (`192.168.1.0/24`)
 * **Firewall & Router (`192.168.1.1`):** pfSense CE 2.7.2 configured with dual network interfaces (NAT WAN + isolated `LAN_Net` internal switch).
