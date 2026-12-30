@@ -23,9 +23,12 @@ Engineered an isolated, multi-VM Security Operations Center (SOC) lab in Oracle 
 ## Evidence & Screenshots
 ### 1. Wireshark TCP SYN Packet Capture
 ![Wireshark SYN Scan](images/wireshark-syn-scan.png)
+Figure 1: Filtered Wireshark capture (ip.addr == 192.168.1.101 && ip.addr == 192.168.1.100 && tcp.flags.syn == 1) isolating 1,237 sequential TCP SYN probes and OS-fingerprinting packets from Kali Linux (192.168.1.101) targeting the Wazuh server (192.168.1.100).
 
 ### 2. pfSense Suricata IDS Alert Triage
 ![pfSense Suricata Alerts](images/pfsense-suricata-alerts.png)
+Figure 2: pfSense Suricata Alerts view filtered for ET SCAN after tuning out noisy QUIC browser traffic, isolating Priority 1 ET SCAN Possible Nmap User-Agent Observed (GID:SID 1:2024364) alerts triggered by Nmap HTTP enumeration against 192.168.1.1.
 
 ### 3. Wazuh SIEM SSH Brute-Force Detection
 ![Wazuh SSH Brute Force](images/wazuh-ssh-bruteforce.png)
+Figure 3: Wazuh Discover dashboard (wazuh-events-v5*) filtered by attacker IP 192.168.1.101, capturing a 429-event telemetry spike and expanded sshd-session authentication failure logs (Failed password for invalid user guest) during the nmap --script ssh-brute attack.
