@@ -12,7 +12,7 @@ Engineered an isolated, multi-VM Security Operations Center (SOC) lab in Oracle 
 ## Attack Chain & SOC Triage Workflow
 1. **Stage 1 — Reconnaissance & Packet Capture (Wireshark):**
    * Executed TCP SYN stealth scans (`nmap -sS -A`) from Kali (`192.168.1.101`) against lab hosts (`192.168.1.100` / `192.168.1.1`).
-   * Captured 3,600+ raw packets and applied Wireshark display filters (`ip.addr == 192.168.1.101 && tcp.flags.syn == 1`) to isolate 1,237 sequential TCP SYN probes and OS-fingerprinting packets.
+   * Captured 3,600+ raw packets and applied Wireshark display filters (`ip.addr == 192.168.1.101 && ip.addr == 192.168.1.100 && tcp.flags.syn == 1`) to isolate 1,237 sequential TCP SYN probes and OS-fingerprinting packets.
 2. **Stage 2 — Network Intrusion Detection & Noise Filtering (pfSense + Suricata):**
    * Executed HTTP service enumeration (`nmap -sV --script=http-title 192.168.1.1`) against the pfSense gateway.
    * Filtered out false-positive `SURICATA QUIC` browser traffic to isolate Priority 1 `ET SCAN Possible Nmap User-Agent Observed` (`GID:SID 1:2024364`) alerts.
